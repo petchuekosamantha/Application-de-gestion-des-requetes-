@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "remixicon/fonts/remixicon.css";
+
+
+/* Point to source files containing your Tailwind classes */
+@source "../views";
+
+/* Plugins */
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
