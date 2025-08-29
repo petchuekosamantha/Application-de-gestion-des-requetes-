@@ -17,7 +17,7 @@ Route::get('login', [LoginController::class, 'login']);
 Route::post('login' , [LoginController::class, 'store'])->name('do_login');
 
 Route::get('/dashboard', function () {
-    return view('dashboard.dashboard');
+    return view('layouts.dashboard');
 
 })->name('dashboard');
 
@@ -35,16 +35,16 @@ Route::get('historique-login', function(){
 //Route::post('/register', [RegisterController::class, 'register'])->name('doRegister');
 Route::get('logout', [LogoutController::class, 'logout'])->name('logout');
 
-Route::get('/users-history', [UseHistoryController::class, 'index'])->name('index');
+//Route::get('/users-history', [UseHistoryController::class, 'index'])->name('index');
 
 //Route::get('/requete' ,  function (){
     //return view('requete');
 //});
 Route::get('/users', [UserController::class, 'index'])->name('users');
-//Route::get('index', function()
-//{
-    //return view('dashboard.users.index');
-//});
+Route::get('index', function()
+{
+    return view('dashboard.users.index');
+})->name('Index');
 //Route::get('/invite', [InvitationController::class, 'showInvitationForm'])->name('invite.form');
 //Route::post('/invite', [InvitationController::class, 'sendInvitation'])->name('invite.send');
 //Route::get('/invite/{token}', [InvitationController::class, 'acceptInvitation'])->name('invite.accept');

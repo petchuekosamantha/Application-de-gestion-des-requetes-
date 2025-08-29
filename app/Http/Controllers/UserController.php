@@ -12,5 +12,6 @@ public function index()
     $users = User::all();
 
     return view('dashboard.users.index',compact('users'));
+    
 }
 }

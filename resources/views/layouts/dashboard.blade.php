@@ -6,14 +6,6 @@
   <title>Dashboard</title>
   @vite('resources/css/app.css')
 </head>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Flip</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
 <body class="bg-gray-100 flex">
 
 
@@ -37,7 +29,7 @@
         </li>
         <li class="flex items-center p-4 hover:bg-gray-700 cursor-pointer">
           <span class="text-xl"><i class="ri-user-fill"></i></span>
-          <span class="ml-3 hidden sidebar-text">Utilisateurs</span>
+          <span class="ml-3 hidden sidebar-text"><a href="{{ route('Index',)}}">Utilisateurs</a></span>
         </li>
         <li class="flex items-center p-4 hover:bg-gray-700 cursor-pointer">
           <span class="text-xl"><i class="ri-questionnaire-line"></i></span>
@@ -49,7 +41,7 @@
         </li>
         <li class="flex items-center p-4 hover:bg-gray-700 cursor-pointer">
           <span class="text-xl"><i class="ri-logout-circle-r-line"></i></span>
-          <span class="ml-3 hidden sidebar-text">Déconnexion</span>
+          <span class="ml-3 hidden sidebar-text"><a href="{{ route('do_login',)}}">Déconnexion</a></span>
         </li>
       </ul>
     </nav>

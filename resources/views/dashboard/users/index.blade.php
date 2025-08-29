@@ -1,7 +1,8 @@
-@extends('dashboard.dashboard') 
+@extends('layouts.dashboard') 
 
 @section('content')
     <h1>Liste des utilisateurs</h1>
+      @dump($errors)
 
     @if ( $users->isEmpty())
         <p>Aucun utilisateur n'est encore enregistré.</p>
@@ -27,4 +28,5 @@
             </tbody>
         </table>
     @endif
+    @yield('content')
 @endsection

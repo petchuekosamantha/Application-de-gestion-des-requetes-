@@ -22,7 +22,7 @@ class RegisterController extends Controller
         $user = User::create($validatedData);
         Auth::login($user);
 
-        return redirect()->route('accueil');
+        return redirect()->route('dashboard');
     }
     public function showloginForm()
     {
