@@ -7,7 +7,7 @@
     @vite('resources/css/app.css')
 </head>
 <body class="h-screen flex justify-between font-sans ">
-  @dump($errors)
+
   @csrf
 
 

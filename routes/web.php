@@ -8,6 +8,7 @@ use App\Models\UserHistory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\RequestController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,7 +18,7 @@ Route::get('login', [LoginController::class, 'login']);
 Route::post('login' , [LoginController::class, 'store'])->name('do_login');
 
 Route::get('/dashboard', function () {
-    return view('layouts.dashboard');
+    return view('layouts.app');
 
 })->name('dashboard');
 
@@ -45,7 +46,8 @@ Route::get('index', function()
 {
     return view('dashboard.users.index');
 })->name('Index');
-//Route::get('/invite', [InvitationController::class, 'showInvitationForm'])->name('invite.form');
-//Route::post('/invite', [InvitationController::class, 'sendInvitation'])->name('invite.send');
-//Route::get('/invite/{token}', [InvitationController::class, 'acceptInvitation'])->name('invite.accept');
-//Route::get('/dashboard/users', [UserController::class, 'index'])->name('dashboard.users.index');
+Route::middleware(['auth'])->group(function(){
+    Route::get('/requests', [RequestController::class, 'index'])->name('requests.index');
+    Route::get('/requests/create' , [RequestController::class, 'create'])->name('requests.create');
+    Route::post('/requests' , [RequestController::class, 'store'])->name('requests.store');
+});

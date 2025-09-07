@@ -55,5 +55,5 @@ class User extends Authenticatable
     public function userhistory(){
         return $this->hasMany(UserHistory::class);
     }
-    
+     
 }
