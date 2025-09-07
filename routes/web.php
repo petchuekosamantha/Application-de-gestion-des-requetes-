@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\LogoutController;
@@ -51,3 +52,7 @@ Route::middleware(['auth'])->group(function(){
     Route::get('/requests/create' , [RequestController::class, 'create'])->name('requests.create');
     Route::post('/requests' , [RequestController::class, 'store'])->name('requests.store');
 });
+// Route::middleware(['auth'])->group(function(){
+//     route::get('/chat/{request}', [ChatController::class, 'show'])->name('chat_show');
+//     route::post('/chat/{request}', [ChatController::class, 'send'])->name('chat_send');
+// });

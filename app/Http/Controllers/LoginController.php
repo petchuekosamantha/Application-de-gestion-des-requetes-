@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Request as ModelsRequest;
 use App\Models\UserHistory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
