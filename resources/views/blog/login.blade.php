@@ -15,11 +15,9 @@
     
     <div class="mb-8 flex flex-col justify-center items-center">
       <div class="flex items-center space-x-2 r">
-        <img src="\image\453de85f-59ad-47aa-a4db-e0a80d975541.jpeg" alt="Logo" class="w-8 h-8">
-        <span class="text-3xl font-bold text-gray-800 text-center">SeedProd</span>
+        <img src="/image/logo pour fond blanc.png" alt="Logo" class="w-38 h-30">
       </div>
       <div>
-      <h2 class="mt-2 text-2xl text-black-600 flex text-center">Login</h2>
       </div>
     </div>
 
@@ -72,7 +70,7 @@
 
 
   <div class="w-auto h-full border-solid-black" >
-    <img src="\image\jeune-femme-afro-americaine-pointant-pour-copier-l-espace-sur-fond-bleu.jpg" alt="Login Image" class="object-cover w-full h-full">
+    <img src="/image/bannière.jpg" alt="Login Image" class="object-cover w-full h-full">
   </div>
 
 </body>

@@ -24,7 +24,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('chat_show') }}" class="flex items-center py-3 px-4 hover:bg-gray-700">
+                    <a href class="flex items-center py-3 px-4 hover:bg-gray-700">
                         <span class="text-xl"><i class="ri-chat-1-fill"></i></span>
                         <span class="ml-3 hidden sidebar-text">Chat</span>
                     </a>
