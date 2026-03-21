@@ -12,13 +12,21 @@ class Request extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
-        'type',
-        'status',
+       'user_id',
+        'description',
+        'status'
     ];
 
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+   public function user()
+{
+    return $this->belongsTo(User::class);
+}
+public function application()
+{
+    return $this->belongsTo(Application::class);
+}
+public function messages ()
+{
+     return $this->hasMany(Message::class);
+ } 
 }

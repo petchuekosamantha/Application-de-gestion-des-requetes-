@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -36,5 +37,17 @@ class LoginController extends Controller
     {
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
+    }
+    public function authenticated(Request $request, $user)
+    {
+        if($user->roles == 'SUPER_ADMIN'){
+            return redirect('/superadmin/dashboard');
+        }
+        elseif($user->roles == 'ADMIIN'){
+            return redirect('/admin/dashboard');
+        }
+        else{
+            return redirect('/user/dashboard');
+        }
     }
 }

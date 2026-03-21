@@ -20,7 +20,8 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'password',
+        'roles',
+        'password'
     ];
 
     /**
@@ -55,5 +56,13 @@ class User extends Authenticatable
     public function userhistory(){
         return $this->hasMany(UserHistory::class);
     }
+    public function requests()
+    {
+        return $this->hasMany(Request::class);
+    }
+    public function messages ()
+    {
+        return $this->hasMany(Message::class);
+    } 
      
 }

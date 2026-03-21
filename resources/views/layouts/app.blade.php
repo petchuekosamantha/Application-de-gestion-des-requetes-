@@ -2,19 +2,19 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard</title>
+    <title>@yield('title')</title>
   @vite('resources/css/app.css')
+
+    <script
+        defer
+        src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js">
+    </script>
 </head>
 <body class="flex h-screen bg-gray-100">
-
-
     <aside id="sidebar" class="bg-gray-800 text-white w-16 transition-all duration-300 h-full flex flex-col">
-       
         <button id="toggle-btn" class="p-4 focus:outline-none">
             +
         </button>
-
-        
         <nav class="flex-1">
             <ul>
                 <li>
@@ -24,19 +24,19 @@
                     </a>
                 </li>
                 <li>
-                    <a href class="flex items-center py-3 px-4 hover:bg-gray-700">
+                    <a href="{{ 'chat.show' }}" class="flex items-center py-3 px-4 hover:bg-gray-700">
                         <span class="text-xl"><i class="ri-chat-1-fill"></i></span>
                         <span class="ml-3 hidden sidebar-text">Chat</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('Index') }}" class="flex items-center py-3 px-4 hover:bg-gray-700">
+                    <a href="{{ route('users.index') }}" class="flex items-center py-3 px-4 hover:bg-gray-700">
                         <span class="text-xl"><i class="ri-user-fill"></i></span>
                         <span class="ml-3 hidden sidebar-text">Utilisateurs</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('requests.index') }}" class="flex items-center py-3 px-4 hover:bg-gray-700">
+                    <a href="{{ route('requests.index') }}"class="flex items-center py-3 px-4 hover:bg-gray-700">
                         <span class="text-xl"><i class="ri-questionnaire-line"></i></span>
                         <span class="ml-3 hidden sidebar-text">Requêtes</span>
                     </a>
@@ -58,22 +58,7 @@
         </nav>
     </aside>
 
-    
-    <div class="flex-1 flex flex-col">
-        
-        <header class="bg-white shadow p-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold">Mon Dashboard</h1>
-            <input type="text" placeholder="Rechercher..." class="border px-3 py-2 rounded w-1/3">
-        </header>
-
-
-
-        
-        <main class="p-6 overflow-y-auto">
-            @yield('content')
-        </main>
-    </div>
-
+    @yield('content')
    
     <script>
         const sidebar = document.getElementById("sidebar");

@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -12,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user_history', function (Blueprint $table) {
+        Schema::create('requests', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class)->constrained();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table-> text('description');
+            $table->string('status')->default('en_attente');
             $table->timestamps();
         });
     }
@@ -24,10 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('user_history', function (Blueprint $table) {
-            $table->dropForeignIdFor(model: User::class);
-        });
-
-        Schema::dropIfExists('user_history');
+        Schema::dropIfExists('requests');
     }
 };

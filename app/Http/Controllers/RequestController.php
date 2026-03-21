@@ -1,29 +1,41 @@
 <?php
-
 namespace App\Http\Controllers;
-
-use App\Models\Request;
-use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use App\Models\Request as RequestModel;
+
 class RequestController extends Controller
 {
-    public function index ()
-    {
-        $requests = Request::where('user_id', Auth::id())->latest()->get();
-        return view('requests.index', compact('requests'));
+    public function index()
+{
+    $requests = RequestModel::with('user')->latest()->get();
+
+    return view('requests.index', compact('requests'));
+    // if(auth()->user()->role == 'admin')
+    //     {
+    //         $requests = RequestModel::all();
+    //     }else{
+    //         $requests = RequestModel::where('user_id', auth()->id())->get();
+    //     }
+}
+
+    public function store(Request $request){
+        RequestModel::create([
+            'user_id' => Auth::id(),
+            'description' => $request->description,
+        ]);
+        return redirect()
+         ->route('requests.index')
+         ->with('successs', 'requete ajoutee avec success');
     }
-    public function create(){
-        return view('requests.create');
-    }
-        public function store(HttpRequest $request){
-            $request->validate([
-                'type' => 'required|string|max:255',
-            ]);
-            Request::create ([
-                'user_id' => Auth::id(),
-                'type' => $request->type,
-                'status' => 'en cours',
-            ]);
-            return redirect()->route('requests.index')->with('success', 'requete enregistree avec succes');
-        }
+    //  public function update(Request $request, $id)
+    // {
+    //     $request = Request::find($id);
+    //     if (!$request) {
+    //         return response()->json(['message' => 'requete introuvable'],404);
+    //     }
+    //     $request->update($request->only(['name', 'description']));
+    //     return back();
+    // }
+    
 }

@@ -13,4 +13,5 @@
 <body>
 </body>
   <h2 class="text-red-500 bg-slate-300"> Classe tailwind </h2>
+  <a href="{{ route('welcome') }}">Accueil</a>
 </html>
